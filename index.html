@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameMarket - Валюта, аккаунты, услуги</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Уведомление -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Модальные окна -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent">
+            <!-- Контент будет добавляться динамически -->
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="btn btn-outline" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Товары в корзине -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Итого:</span>
+                <span id="cartTotal">0 ₽</span>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="checkout()">
+                <i class="fas fa-credit-card"></i> Оформить заказ
+            </button>
+        </div>
+    </div>
+
+    <!-- Chat Support -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <h3><i class="fas fa-headset"></i> Поддержка</h3>
+            <button class="modal-close" onclick="closeChat()" style="color: white;">&times;</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message message-support">
+                Здравствуйте! Меня зовут Андрей. Чем могу помочь с вашим заказом?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Введите ваше сообщение...">
+            <button class="chat-send" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-gamepad"></i>
+                GameMarket
+            </a>
+            <div class="nav-links">
+                <a href="#" class="active">Главная</a>
+                <a href="#servers">Серверы</a>
+                <a href="#products">Товары</a>
+                <a href="#reviews" onclick="openReviews()">Отзывы</a>
+                <a href="#" onclick="openSupport()">Поддержка</a>
+            </div>
+            <div class="user-actions">
+                <a href="#" class="btn btn-outline" onclick="openLogin()">
+                    <i class="fas fa-user"></i> Войти
+                </a>
+                <a href="#" class="btn btn-primary" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i> Корзина
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Игровой Маркетплейс</h1>
+        <p>Покупайте валюту, аккаунты и услуги для ваших любимых игровых серверов по лучшим ценам</p>
+        <a href="#products" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1em;">
+            <i class="fas fa-shopping-bag"></i> Начать покупки
+        </a>
+    </section>
+
+    <!-- Servers Section -->
+    <section class="servers" id="servers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Популярные Серверы</h2>
+                <p>Выберите ваш любимый игровой сервер</p>
+            </div>
+            <div class="servers-grid">
+                <!-- Funtime Server -->
+                <div class="server-card">
+                    <div class="server-header">
+                        <div class="server-icon">FT</div>
+                        <div class="server-info">
+                            <h3>Funtime</h3>
+                            <div class="server-status">
+                                <div class="status-dot"></div>
+                                <span>Онлайн: 1,247 игроков</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Сервер с уникальными модами и ежедневными событиями. Идеален для casual-гейминга.</p>
+                    <div class="server-stats">
+                        <div class="stat">
+                            <div class="stat-value">4.9</div>
+                            <div class="stat-label">Рейтинг</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">50+</div>
+                            <div class="stat-label">Модов</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">24/7</div>
+                            <div class="stat-label">Поддержка</div>
+                        </div>
+                    </div>
+                    <a href="#products-funtime" class="btn btn-primary btn-block">
+                        <i class="fas fa-store"></i> Товары Funtime
+                    </a>
+                </div>
+
+                <!-- HolyWorld Server -->
+                <div class="server-card">
+                    <div class="server-header">
+                        <div class="server-icon">HW</div>
+                        <div class="server-info">
+                            <h3>HolyWorld</h3>
+                            <div class="server-status">
+                                <div class="status-dot"></div>
+                                <span>Онлайн: 892 игрока</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>RP-сервер с глубокой lore и активным сообществом. Погрузитесь в эпическое приключение.</p>
+                    <div class="server-stats">
+                        <div class="stat">
+                            <div class="stat-value">4.8</div>
+                            <div class="stat-label">Рейтинг</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">100+</div>
+                            <div class="stat-label">Квестов</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">5 лет</div>
+                            <div class="stat-label">Работает</div>
+                        </div>
+                    </div>
+                    <a href="#products-holyworld" class="btn btn-primary btn-block">
+                        <i class="fas fa-store"></i> Товары HolyWorld
+                    </a>
+                </div>
+
+                <!-- ReallyWorld Server -->
+                <div class="server-card">
+                    <div class="server-header">
+                        <div class="server-icon">RW</div>
+                        <div class="server-info">
+                            <h3>ReallyWorld</h3>
+                            <div class="server-status">
+                                <div class="status-dot"></div>
+                                <span>Онлайн: 1,543 игрока</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Выживание с экономикой и кланами. Стройте, торгуйте и сражайтесь за территории.</p>
+                    <div class="server-stats">
+                        <div class="stat">
+                            <div class="stat-value">4.7</div>
+                            <div class="stat-label">Рейтинг</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">200+</div>
+                            <div class="stat-label">Кланов</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">10к+</div>
+                            <div class="stat-label">Игроков</div>
+                        </div>
+                    </div>
+                    <a href="#products-reallyworld" class="btn btn-primary btn-block">
+                        <i class="fas fa-store"></i> Товары ReallyWorld
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Каталог Товаров</h2>
+                <p>Выберите категорию и найдите нужный товар</p>
+            </div>
+
+            <div class="category-tabs">
+                <div class="category-tab active" onclick="showCategory('all')">Все товары</div>
+                <div class="category-tab" onclick="showCategory('currency')">Игровая валюта</div>
+                <div class="category-tab" onclick="showCategory('accounts')">Аккаунты</div>
+                <div class="category-tab" onclick="showCategory('services')">Услуги</div>
+                <div class="category-tab" onclick="showCategory('items')">Предметы</div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Товары будут добавляться через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2>Отзывы наших клиентов</h2>
+                <p>Что говорят покупатели о нашем сервисе</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author">Алексей Петров</div>
+                        <div class="review-rating">★★★★★</div>
+                    </div>
+                    <p>"Купил валюту для Funtime - доставили за 5 минут! Очень доволен сервисом."</p>
+                    <div class="review-date">2 дня назад</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author">Мария Иванова</div>
+                        <div class="review-rating">★★★★★</div>
+                    </div>
+                    <p>"Заказывала буст прокачки на HolyWorld. Все сделали качественно и быстро!"</p>
+                    <div class="review-date">1 неделю назад</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author">Дмитрий Соколов</div>
+                        <div class="review-rating">★★★★☆</div>
+                    </div>
+                    <p>"Хороший магазин, цены адекватные. Единственное - долго ждал ответа поддержки."</p>
+                    <div class="review-date">3 дня назад</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-primary" onclick="openAddReview()">
+                    <i class="fas fa-pen"></i> Оставить отзыв
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GameMarket</h3>
+                    <p>Лучший маркетплейс для игровых товаров и услуг. Безопасные сделки и быстрая доставка.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Серверы</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Funtime</a></li>
+                        <li><a href="#">HolyWorld</a></li>
+                        <li><a href="#">ReallyWorld</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Поддержка</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openSupport()">Помощь</a></li>
+                        <li><a href="#" onclick="openSupport()">Гарантии</a></li>
+                        <li><a href="#" onclick="openSupport()">Контакты</a></li>
+                        <li><a href="#reviews" onclick="openReviews()">Отзывы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> support@gamemarket.ru</li>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                        <li><i class="fab fa-telegram"></i> @gamemarket_support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
